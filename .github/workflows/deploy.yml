@@ -16,12 +16,10 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  # Until a custom domain is connected the site lives at
-  # https://where-theres-a-will-ltd.github.io/phase-health/.
-  # After connecting the domain, set the repository variables SITE_URL
-  # (e.g. https://phasehealth.com) and BASE_PATH (/) in Settings > Variables.
-  SITE: ${{ vars.SITE_URL || 'https://where-theres-a-will-ltd.github.io' }}
-  BASE: ${{ vars.BASE_PATH || '/phase-health' }}
+  # Defaults live in astro.config.mjs (https://phasehealth.com.au at /).
+  # Optional overrides: repository variables SITE_URL and BASE_PATH.
+  SITE: ${{ vars.SITE_URL }}
+  BASE: ${{ vars.BASE_PATH }}
 
 jobs:
   build:

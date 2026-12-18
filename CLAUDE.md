@@ -1,7 +1,7 @@
 # Phase Health site: notes for Claude
 
 - Astro static site, deployed to GitHub Pages. No server code: anything needing a backend (forms, CMS auth) must use a third-party service or wait for a host move.
-- All internal links go through `url()` from `src/data/url.ts`, because the site is served under `/phase-health` until a custom domain is connected. Never hard-code `/` paths.
+- All internal links go through `url()` from `src/data/url.ts`, so the base path can change (e.g. for a preview host). The live site is https://phasehealth.com.au at `/`.
 - Styling: plain CSS. Tokens in `src/styles/tokens.css`, shared utility classes in `src/styles/global.css`, component styles scoped in each `.astro` file. Use token variables, not raw hex values. No Tailwind.
 - Content lives in content collections (`src/content/`, schemas in `src/content.config.ts`). Pillars are expected to become their own SEO pages (`/physio`, `/performance`, `/recovery`, `/pilates`) via a `src/pages/[pillar].astro` route.
 - Business details (email, phone, legal line) live only in `src/data/site.ts`.

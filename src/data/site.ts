@@ -6,7 +6,6 @@ export const site = {
   tagline: 'Physio, Performance, Recovery & Pilates',
   description:
     'Physiotherapy, performance coaching, recovery and clinical reformer Pilates from one multidisciplinary team at GATHR, 309 George St, Sydney CBD. Book online.',
-  // TODO: confirm. The Webflow site had "brad@phaseheath.com" (missing the "l").
   email: 'brad@phasehealth.com',
   phone: '', // e.g. '+61 2 0000 0000'
   instagram: 'https://www.instagram.com/theaustralianphysio/',
