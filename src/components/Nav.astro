@@ -1,0 +1,162 @@
+---
+import { getCollection } from 'astro:content';
+import Logo from './Logo.astro';
+import Button from './Button.astro';
+import { url } from '../data/url';
+
+const pillars = (await getCollection('pillars')).sort((a, b) => a.data.order - b.data.order);
+---
+<header class="nav">
+  <div class="nav-container">
+    <a href={url('/')} class="nav-logo" aria-label="Phase home">
+      <Logo />
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
+      <span class="visually-hidden">Menu</span>
+      <span class="nav-toggle-line"></span>
+      <span class="nav-toggle-line"></span>
+      <span class="nav-toggle-line"></span>
+    </button>
+    <nav id="nav-menu" class="nav-menu" aria-label="Main">
+      <div class="nav-links">
+        {pillars.map((p) => <a href={url('#pillars')} class="nav-link">{p.data.navLabel}</a>)}
+        <a href={url('#locations')} class="nav-link">Locations</a>
+      </div>
+      <div class="nav-buttons">
+        <Button href={url('/contact')} size="small" arrow={false}>Book now</Button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.nav-toggle');
+  const menu = document.getElementById('nav-menu');
+  if (toggle && menu) {
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      menu.classList.toggle('is-open', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    };
+    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+    menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', (e) => e.key === 'Escape' && setOpen(false));
+  }
+</script>
+
+<style>
+  .nav {
+    position: relative;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: var(--nav-height);
+    padding: 0 var(--page-gutter);
+    background-color: var(--color-background);
+    color: var(--color-text);
+  }
+  .nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: var(--container-max);
+    margin: 0 auto;
+  }
+  .nav-logo {
+    width: 9.375rem;
+    color: var(--color-ink);
+  }
+  .nav-menu {
+    display: flex;
+    align-items: center;
+  }
+  .nav-links {
+    display: flex;
+  }
+  .nav-link {
+    padding: 0.5rem 0.875rem;
+    font-size: var(--text-small);
+    font-weight: 500;
+  }
+  .nav-link:hover {
+    color: var(--color-link-hover);
+  }
+  .nav-buttons {
+    display: flex;
+    margin-left: 1.5rem;
+  }
+  .nav-toggle {
+    display: none;
+  }
+
+  @media (max-width: 991px) {
+    .nav-toggle {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 48px;
+      height: 48px;
+      margin-right: -0.5rem;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+    .nav-toggle-line {
+      width: 24px;
+      height: 2px;
+      background-color: var(--color-ink);
+      transition: transform 0.3s, opacity 0.2s;
+    }
+    .nav-toggle[aria-expanded='true'] .nav-toggle-line:nth-child(2) {
+      transform: translateY(8px) rotate(45deg);
+    }
+    .nav-toggle[aria-expanded='true'] .nav-toggle-line:nth-child(3) {
+      opacity: 0;
+    }
+    .nav-toggle[aria-expanded='true'] .nav-toggle-line:nth-child(4) {
+      transform: translateY(-8px) rotate(-45deg);
+    }
+    .nav-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      display: none;
+      flex-direction: column;
+      align-items: stretch;
+      height: calc(100dvh - var(--nav-height));
+      padding: 1rem var(--page-gutter) 6.5rem;
+      overflow: auto;
+      border-bottom: 1px solid #000;
+      background-color: var(--color-white);
+    }
+    .nav-menu.is-open {
+      display: flex;
+    }
+    .nav-links {
+      flex-direction: column;
+    }
+    .nav-link {
+      padding: 0.75rem 0;
+      font-size: 1.125rem;
+    }
+    .nav-buttons {
+      flex-direction: column;
+      margin: 1.5rem 0 0;
+    }
+    .nav-buttons :global(.button) {
+      justify-content: center;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .nav-logo {
+      width: 7.5rem;
+    }
+  }
+</style>

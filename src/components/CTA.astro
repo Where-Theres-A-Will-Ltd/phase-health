@@ -1,0 +1,43 @@
+---
+import Button from './Button.astro';
+import { url } from '../data/url';
+---
+<section class="cta bg-mist">
+  <div class="padding-global">
+    <div class="container section-padding-large">
+      <div class="cta-component">
+        <h2 class="cta-heading">START YOUR FIRST PHASE</h2>
+        <div class="cta-row">
+          <p class="text-large">Get in touch and we’ll book your assessment.</p>
+          <Button href={url('/contact')} variant="ink">Book an assessment</Button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-component {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+  .cta-heading {
+    font-family: var(--font-heading);
+    font-size: var(--heading-cta);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .cta-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.5rem 2.5rem;
+  }
+  @media (max-width: 767px) {
+    .cta-row {
+      flex-direction: column;
+    }
+  }
+</style>

@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import { site } from '../data/site';
+import { url } from '../data/url';
+---
+<BaseLayout title={`Page not found | ${site.name}`} noindex>
+  <section class="padding-global">
+    <div class="container section-padding-large not-found">
+      <h1 class="heading-h2 heading-display">Page not found</h1>
+      <p class="text-large">The page you’re looking for doesn’t exist or has moved.</p>
+      <div><Button href={url('/')}>Back to home</Button></div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+</style>

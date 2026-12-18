@@ -1,0 +1,90 @@
+/*
+  Design tokens for Phase Health.
+  Carried over from the Webflow/Relume variables. Change the look here first;
+  components only reference these names.
+*/
+/* Michroma is self-hosted via @fontsource/michroma (imported in BaseLayout). */
+
+:root {
+  /* Colour primitives */
+  --color-white: #fff;
+  --color-paper: #faf9f6;
+  --color-mist: #f3f3f1;
+  --color-placeholder: #e2dfd8;
+  --color-neutral-lighter: #d9d6cf;
+  --color-neutral-light: #a8a59d;
+  --color-neutral: #5c5a55;
+  --color-neutral-dark: #3a3936;
+  --color-neutral-darker: #1f1f1f;
+  --color-ink: #141414;
+  --color-cyan: #00d3ff;
+  --color-cyan-dark: #007a96;
+
+  /* Semantic colours */
+  --color-text: var(--color-ink);
+  --color-text-muted: var(--color-neutral);
+  --color-text-muted-inverse: var(--color-neutral-light);
+  --color-background: var(--color-white);
+  --color-accent: var(--color-cyan);
+  --color-link-hover: var(--color-cyan-dark);
+  --color-focus: #4d65ff;
+
+  /* Typography */
+  --font-body: 'Michroma', system-ui, sans-serif;
+  --font-heading: 'Michroma', system-ui, sans-serif;
+  --font-display: 'Michroma', system-ui, sans-serif;
+
+  --text-tiny: 0.75rem;
+  --text-small: 0.9375rem;
+  --text-regular: 1rem;
+  --text-large: 1.3125rem;
+  --text-eyebrow: 0.6875rem;
+
+  --heading-h2: 4rem;
+  --heading-h4: 2.5rem;
+  --heading-hero: 6.5rem;
+  --heading-cta: 7.5rem;
+  --ticker-size: 2.5rem;
+
+  /* Layout */
+  --container-max: 75rem;
+  --page-gutter: 5%;
+  --section-padding-large: 8.5rem;
+  --section-padding-medium: 5rem;
+  --nav-height: 5.5rem;
+
+  /* UI */
+  --radius: 0px;
+  --border-width: 1.5px;
+}
+
+@media (max-width: 991px) {
+  :root {
+    --heading-h2: 3.5rem;
+    --heading-h4: 2rem;
+    --heading-hero: 4.5rem;
+    --heading-cta: 5rem;
+    --section-padding-large: 6rem;
+    --section-padding-medium: 4rem;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --heading-h2: 2.5rem;
+    --heading-h4: 1.75rem;
+    --heading-hero: 2.75rem;
+    --heading-cta: 3rem;
+    --ticker-size: 1.75rem;
+    --text-large: 1.125rem;
+    --section-padding-large: 4rem;
+    --section-padding-medium: 3rem;
+    --nav-height: 4rem;
+  }
+}
+
+@media (max-width: 479px) {
+  :root {
+    --heading-hero: 2.5rem;
+  }
+}
