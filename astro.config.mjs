@@ -2,12 +2,10 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// SITE and BASE are set by the deploy workflow.
-// - Before the custom domain is connected, GitHub Pages serves the site at
-//   https://where-theres-a-will-ltd.github.io/phase-health/ (BASE=/phase-health).
-// - Once the domain points at Pages, set SITE to the domain and BASE to "/".
-const site = process.env.SITE ?? 'https://where-theres-a-will-ltd.github.io';
-const base = process.env.BASE ?? '/phase-health';
+// The site is served from the root of https://phasehealth.com.au.
+// SITE and BASE can still be overridden (e.g. for a preview host) via env vars.
+const site = process.env.SITE || 'https://phasehealth.com.au';
+const base = process.env.BASE || '/';
 
 export default defineConfig({
   site,

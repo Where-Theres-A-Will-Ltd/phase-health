@@ -1,6 +1,6 @@
 # Phase Health website
 
-Marketing site for [Phase Health](https://where-theres-a-will-ltd.github.io/phase-health/): physio, performance, recovery and Pilates at GATHR, 309 George St, Sydney CBD.
+Marketing site for [Phase Health](https://phasehealth.com.au): physio, performance, recovery and Pilates at GATHR, 309 George St, Sydney CBD.
 
 Built with [Astro](https://astro.build) as a static site and deployed to GitHub Pages.
 
@@ -10,7 +10,7 @@ Needs Node 22 or newer.
 
 ```sh
 npm install
-npm run dev      # http://localhost:4321/phase-health/
+npm run dev      # http://localhost:4321/
 npm run build    # outputs to dist/
 npm run check    # type and template checks
 ```
@@ -38,9 +38,7 @@ One-time setup: in the repo's **Settings > Pages**, set **Source** to **GitHub A
 
 ### Custom domain
 
-1. In **Settings > Pages**, add the custom domain and follow GitHub's DNS instructions.
-2. In **Settings > Secrets and variables > Actions > Variables**, add `SITE_URL` (e.g. `https://phasehealth.com`) and `BASE_PATH` set to `/`.
-3. Re-run the deploy workflow.
+The site is served at https://phasehealth.com.au. DNS is at GoDaddy: four A records on `@` pointing to GitHub Pages (185.199.108.153, .109.153, .110.153, .111.153) and `www` as a CNAME to `where-theres-a-will-ltd.github.io`. The domain itself is set in **Settings > Pages**.
 
 ## Design workflow
 
