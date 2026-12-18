@@ -1,0 +1,86 @@
+---
+import Logo from './Logo.astro';
+import { site } from '../data/site';
+import { url } from '../data/url';
+
+const { legal } = site;
+const showLegal = Boolean(legal.companyName && legal.abn);
+const year = new Date().getFullYear();
+---
+<footer class="footer bg-ink">
+  <div class="padding-global">
+    <div class="container section-padding-medium">
+      <div class="footer-top">
+        <div class="footer-column">
+          <div class="eyebrow text-muted-inverse">Phase</div>
+          <div class="footer-links">
+            <a href={url('#team')} class="footer-link">Team</a>
+            <a href={url('#pillars')} class="footer-link">Pillars</a>
+            <a href={url('#locations')} class="footer-link">Locations</a>
+            <a href={url('/contact')} class="footer-link">Contact</a>
+          </div>
+        </div>
+        <div class="footer-column">
+          <div class="eyebrow text-muted-inverse">Get in touch</div>
+          <div class="footer-links">
+            <a href={`mailto:${site.email}`} class="footer-link">{site.email}</a>
+            {site.phone && <a href={`tel:${site.phone.replace(/\s/g, '')}`} class="footer-link">{site.phone}</a>}
+            <a href={site.instagram} class="footer-link" rel="noopener">Instagram</a>
+          </div>
+        </div>
+      </div>
+      <Logo class="footer-logo" />
+      {
+        showLegal && (
+          <p class="footer-legal text-muted-inverse">
+            © {year} {legal.companyName} · ABN {legal.abn} · {legal.registration}
+          </p>
+        )
+      }
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    position: relative;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2.5rem;
+  }
+  .footer-column {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+  }
+  .footer-link {
+    color: var(--color-white);
+    word-break: break-word;
+  }
+  .footer-link:hover {
+    color: var(--color-cyan);
+  }
+  .footer :global(.footer-logo) {
+    margin-top: 2.5rem;
+    color: var(--color-white);
+  }
+  .footer-legal {
+    padding-top: 1.5rem;
+    font-size: var(--text-tiny);
+  }
+  @media (max-width: 767px) {
+    .footer-top {
+      grid-template-columns: 1fr 1fr;
+    }
+    .footer :global(.footer-logo) {
+      margin: 3rem 0 2rem;
+    }
+  }
+</style>

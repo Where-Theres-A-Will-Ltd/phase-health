@@ -1,0 +1,75 @@
+---
+import ArrowIcon from './ArrowIcon.astro';
+
+interface Props {
+  href: string;
+  variant?: 'primary' | 'secondary' | 'outline-light' | 'ink';
+  size?: 'default' | 'small';
+  arrow?: boolean;
+}
+const { href, variant = 'primary', size = 'default', arrow = true } = Astro.props;
+---
+<a href={href} class:list={['button', `is-${variant}`, size === 'small' && 'is-small']}>
+  <span><slot /></span>
+  {arrow && <span class="icon"><ArrowIcon /></span>}
+</a>
+
+<style>
+  .button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 0.875rem 1rem;
+    border: 1px solid var(--color-cyan);
+    border-radius: var(--radius);
+    background-color: var(--color-cyan);
+    color: var(--color-ink);
+    font-weight: 600;
+    text-align: center;
+    transition: background-color 0.2s, color 0s, border-color 0s;
+  }
+  .button:hover {
+    border-color: var(--color-ink);
+    background-color: var(--color-ink);
+    color: var(--color-white);
+  }
+  .is-small {
+    padding: 0.5rem 1.25rem;
+  }
+  .is-secondary {
+    border: var(--border-width) solid var(--color-ink);
+    background-color: transparent;
+    color: var(--color-ink);
+  }
+  .is-secondary:hover {
+    background-color: var(--color-ink);
+    color: var(--color-white);
+  }
+  .is-outline-light {
+    border: var(--border-width) solid var(--color-white);
+    background-color: transparent;
+    color: var(--color-white);
+  }
+  .is-outline-light:hover {
+    border-color: var(--color-white);
+    background-color: var(--color-white);
+    color: var(--color-ink);
+  }
+  .is-ink {
+    border-color: var(--color-ink);
+    background-color: var(--color-ink);
+    color: var(--color-white);
+  }
+  .is-ink:hover {
+    border-color: var(--color-cyan);
+    background-color: var(--color-cyan);
+    color: var(--color-ink);
+  }
+  .icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+</style>

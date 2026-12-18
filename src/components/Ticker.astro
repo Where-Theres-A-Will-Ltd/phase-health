@@ -1,0 +1,81 @@
+---
+import { getCollection } from 'astro:content';
+
+// Ticker order matches the Webflow site: Physio, Recovery, Performance, Pilates.
+const tickerOrder = ['physio', 'recovery', 'performance', 'pilates'];
+const pillars = await getCollection('pillars');
+const labels = tickerOrder
+  .map((id) => pillars.find((p) => p.id === id)?.data.navLabel)
+  .filter(Boolean) as string[];
+// The track holds the list twice so a -50% translate loops seamlessly.
+const items = [...labels, ...labels];
+---
+<section class="ticker" aria-label={labels.join(', ')}>
+  <div class="ticker-track" aria-hidden="true">
+    {
+      items.map((label) => (
+        <>
+          <div class="ticker-item">{label}</div>
+          <div class="ticker-bars">
+            <span />
+            <span />
+            <span />
+          </div>
+        </>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .ticker {
+    padding: 1.875rem 0;
+    overflow: hidden;
+    background-color: var(--color-cyan);
+    color: var(--color-ink);
+  }
+  .ticker-track {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    width: max-content;
+    padding-left: 2.5rem;
+    animation: marquee 32s linear infinite;
+  }
+  .ticker-item {
+    font-family: var(--font-display);
+    font-size: var(--ticker-size);
+    letter-spacing: 0.04em;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .ticker-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .ticker-bars span {
+    width: 1.625rem;
+    height: 4px;
+    background-color: var(--color-ink);
+  }
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ticker-track {
+      animation: none;
+    }
+  }
+  @media (max-width: 767px) {
+    .ticker {
+      padding: 1.25rem 0;
+    }
+  }
+</style>

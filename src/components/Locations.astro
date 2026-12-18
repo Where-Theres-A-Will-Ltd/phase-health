@@ -1,0 +1,118 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Button from './Button.astro';
+import { url } from '../data/url';
+
+const locations = (await getCollection('locations')).sort((a, b) => a.data.order - b.data.order);
+const statusLabel = { open: 'Open now', 'coming-soon': 'Coming soon' } as const;
+---
+<section id="locations" class="locations bg-mist">
+  <div class="padding-global">
+    <div class="container section-padding-large">
+      <div class="locations-component">
+        <h2 class="heading-h2 heading-display">Locations</h2>
+        <div class="locations-grid">
+          {
+            locations.map((loc) => (
+              <article class="location-card">
+                <div class="location-image">
+                  <div class="location-status bg-ink eyebrow">{statusLabel[loc.data.status]}</div>
+                  <Image src={loc.data.image} alt={loc.data.imageAlt} width={1200} widths={[500, 800, 1200]} sizes="(max-width: 991px) 90vw, 600px" class="location-img" />
+                </div>
+                <div class="location-content">
+                  <h3 class="heading-h4">{loc.data.name}</h3>
+                  <p class="text-regular text-muted">
+                    {loc.data.address && (
+                      <>
+                        {loc.data.address}
+                        <br />
+                      </>
+                    )}
+                    {loc.data.hours}
+                    {loc.data.blurb}
+                  </p>
+                  {loc.data.status === 'open' && (
+                    <div class="location-button">
+                      <Button href={url('/contact')} variant="secondary">
+                        Book
+                      </Button>
+                    </div>
+                  )}
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .locations {
+    position: relative;
+  }
+  .locations-component {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+  }
+  .locations-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+  .location-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-white);
+  }
+  .location-image {
+    position: relative;
+    height: 23.75rem;
+    overflow: hidden;
+    background-color: var(--color-placeholder);
+  }
+  .location-image :global(.location-img) {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .location-status {
+    position: absolute;
+    top: 1.5rem;
+    left: 1.5rem;
+    z-index: 3;
+    padding: 0.625rem 0.875rem;
+  }
+  .location-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 1rem;
+    padding: 2rem 2rem 2.25rem;
+  }
+  .location-button {
+    display: flex;
+    flex: 1;
+    align-items: flex-end;
+    padding-top: 0.75rem;
+  }
+  @media (max-width: 991px) {
+    .locations-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 767px) {
+    .location-image {
+      height: 16rem;
+    }
+    .location-content {
+      padding: 1.5rem 1.5rem 1.75rem;
+    }
+  }
+</style>

@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import { site } from '../data/site';
+
+// Placeholder until the contact/booking form is built. Every "Book" button links here.
+---
+<BaseLayout title={`Contact | ${site.name}`} description="Get in touch with Phase Health to book a physio, performance, recovery or Pilates assessment at 309 George St, Sydney CBD.">
+  <section class="contact">
+    <div class="padding-global">
+      <div class="container section-padding-large">
+        <div class="contact-component">
+          <h1 class="heading-h2 heading-display">Contact</h1>
+          <p class="text-large contact-lead">
+            Booking online is coming soon. In the meantime, get in touch and we’ll find you a time.
+          </p>
+          <div class="contact-grid">
+            <div class="contact-block">
+              <div class="eyebrow text-muted">Email</div>
+              <a href={`mailto:${site.email}`} class="text-large contact-link">{site.email}</a>
+            </div>
+            {
+              site.phone && (
+                <div class="contact-block">
+                  <div class="eyebrow text-muted">Phone</div>
+                  <a href={`tel:${site.phone.replace(/\s/g, '')}`} class="text-large contact-link">
+                    {site.phone}
+                  </a>
+                </div>
+              )
+            }
+            <div class="contact-block">
+              <div class="eyebrow text-muted">Clinic</div>
+              <p class="text-large">309 George St, Sydney NSW 2000<br />Mon–Fri 8am–7pm</p>
+            </div>
+          </div>
+          <div>
+            <Button href={`mailto:${site.email}?subject=Booking%20an%20assessment`} variant="ink">Email us to book</Button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact-component {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+  .contact-lead {
+    max-width: 40rem;
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+  .contact-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .contact-link {
+    word-break: break-word;
+  }
+  .contact-link:hover {
+    color: var(--color-link-hover);
+  }
+  @media (max-width: 767px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
